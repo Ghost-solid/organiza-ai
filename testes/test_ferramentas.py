@@ -53,6 +53,25 @@ class TestesFerramentas(unittest.TestCase):
         })
         self.assertIn("não são permitidos", resposta)
 
+    def test_historico_preserva_confirmacao_e_cadastra(self):
+        historico = []
+        decisoes = [
+            {"tipo": "responder", "mensagem": "Confirma o cadastro do trabalho?"},
+            {"tipo": "ferramenta", "ferramenta": "adicionar_tarefa", "argumentos": {
+                "titulo": "Pesquisa", "materia": "Geografia", "data_entrega": "2099-12-20"
+            }},
+            {"tipo": "responder", "mensagem": "Trabalho cadastrado."},
+        ]
+        def decisao_falsa(_):
+            return decisoes.pop(0)
+
+        primeira = conversar("Adicione uma pesquisa de Geografia para 2099-12-20", decisao_falsa, historico)
+        self.assertIn("Confirma", primeira)
+        segunda = conversar("Sim, pode cadastrar", decisao_falsa, historico)
+        self.assertIn("cadastrado", segunda)
+        tarefas = json.loads(self.arquivo.read_text(encoding="utf-8"))
+        self.assertEqual(tarefas[0]["titulo"], "Pesquisa")
+
     def test_limite_de_passos(self):
         chamadas = []
         def resposta_repetida(_):

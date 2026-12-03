@@ -6,8 +6,8 @@ from ferramentas import FERRAMENTAS
 MAX_PASSOS = 6
 
 
-def conversar(mensagem, funcao_llm=None):
-    """Conduz uma conversa; funcao_llm opcional permite testar sem API."""
+def conversar(mensagem, funcao_llm=None, historico=None):
+    """Conduz uma conversa e mantém o contexto durante a sessão do terminal."""
     if not isinstance(mensagem, str) or not mensagem.strip():
         return "Escreva uma mensagem para começar."
 
@@ -16,10 +16,12 @@ def conversar(mensagem, funcao_llm=None):
         solicitar_decisao = pedir_decisao
     else:
         solicitar_decisao = funcao_llm
-    historico = [{
+    if historico is None:
+        historico = []
+    historico.append({
         "role": "user",
         "content": f"Data de hoje: {date.today().isoformat()}. Pedido: {mensagem.strip()}",
-    }]
+    })
 
     for _ in range(MAX_PASSOS):
         try:
@@ -31,7 +33,9 @@ def conversar(mensagem, funcao_llm=None):
                 texto = decisao.get("mensagem")
                 if not isinstance(texto, str) or not texto.strip():
                     return "Não consegui montar uma resposta válida. Tente novamente."
-                return texto.strip()
+                texto = texto.strip()
+                historico.append({"role": "assistant", "content": texto})
+                return texto
             if tipo != "ferramenta":
                 return "O modelo retornou uma decisão inválida. Tente reformular o pedido."
 
