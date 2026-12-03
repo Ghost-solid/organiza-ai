@@ -1,6 +1,6 @@
 # OrganizaAI — organizador de rotina escolar
 
-OrganizaAI é um agente de IA simples, executado no terminal, que ajuda estudantes do Ensino Médio a cadastrar e consultar tarefas escolares, marcar entregas como concluídas e calcular prazos. O projeto foi dividido em módulos curtos para que cada parte seja fácil de explicar.
+OrganizaAI é um agente de IA simples, feita para ser utilizada no terminal, que ajuda estudantes a cadastrar e consultar tarefas, marcar entregas como concluídas e calcular prazos. O projeto foi dividido em módulos curtos para que cada parte seja fácil de explicar.
 
 ## Objetivo
 
@@ -28,7 +28,7 @@ Instale as dependências:
 py -m pip install -r requirements.txt
 ```
 
-Copie `.env.example` para `.env` e abra `.env` em um editor. Coloque sua própria chave depois de `OPENAI_API_KEY=`. O modelo padrão pode ser alterado pela variável `OPENAI_MODEL`. Para outro serviço compatível, configure também `OPENAI_BASE_URL`, conforme a documentação desse provedor. Nunca compartilhe ou envie o arquivo `.env` ao GitHub; `.gitignore` já o exclui.
+Copie `.env.example` para `.env` e abra `.env` em um editor. Coloque sua própria chave depois de `OPENAI_API_KEY=`. O projeto também aceita os nomes `LLM_API_KEY`, `LLM_MODEL` e `LLM_BASE_URL`, usados por alguns provedores compatíveis. O modelo padrão pode ser alterado por `OPENAI_MODEL` (ou `LLM_MODEL`). Para outro serviço compatível, configure também `OPENAI_BASE_URL` (ou `LLM_BASE_URL`), conforme a documentação desse provedor. Nunca compartilhe ou envie o arquivo `.env` ao GitHub; `.gitignore` já o exclui.
 
 ## Executar
 
@@ -91,8 +91,8 @@ Os testes automatizados usam arquivos temporários com dados fictícios e não c
 py -m unittest discover -s testes -v
 ```
 
-Para seguir a orientação de executar cada caso três vezes, execute o comando três vezes e registre os resultados em `testes/casos_de_teste.md`. Os testes de integração com o modelo e a API precisam ser feitos pelos alunos com uma chave configurada; o roteiro contém espaços para esses registros. Não copie resultados previstos como se fossem resultados observados.
+Para seguir o funcionamento de execução  a cada caso três vezes, execute o comando três vezes e registre os resultados em `testes/casos_de_teste.md`. Os testes com o modelo e a API precisam ser feito com uma chave configurada; o roteiro contém espaços para esses registros.
 
 ## Publicação no GitHub
 
-Revise os arquivos, confirme que `.env` não está na lista do Git (`git status --short`) e então publique o repositório seguindo as instruções do professor. Não faça commit de chaves, dados pessoais ou tarefas reais.
+olhe os arquivos e confirme que `.env` não está na lista do Git (`git status --short`) e então poste o repositório seguindo as instruções. Não commit chaves, dados pessoais ou tarefas reais.

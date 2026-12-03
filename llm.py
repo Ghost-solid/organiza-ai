@@ -34,11 +34,14 @@ indicada no histórico; não adivinhe quando não for possível determinar a dat
 
 
 def _cliente():
-    chave = os.getenv("OPENAI_API_KEY")
+    # Aceita também os nomes LLM_* usados por alguns provedores compatíveis.
+    chave = os.getenv("OPENAI_API_KEY") or os.getenv("LLM_API_KEY")
     if not chave:
-        raise RuntimeError("OPENAI_API_KEY não está configurada. Copie .env.example para .env e informe sua chave.")
+        raise RuntimeError(
+            "A chave não está configurada. Defina OPENAI_API_KEY ou LLM_API_KEY no arquivo .env."
+        )
     configuracao = {"api_key": chave}
-    base_url = os.getenv("OPENAI_BASE_URL")
+    base_url = os.getenv("OPENAI_BASE_URL") or os.getenv("LLM_BASE_URL")
     if base_url:
         configuracao["base_url"] = base_url
     return OpenAI(**configuracao)
@@ -48,7 +51,7 @@ def pedir_decisao(historico):
     """Pede uma decisão JSON ao modelo. O agente valida o JSON antes de agir."""
     cliente = _cliente()
     resposta = cliente.chat.completions.create(
-        model=os.getenv("OPENAI_MODEL", "gpt-4o-mini"),
+        model=os.getenv("OPENAI_MODEL") or os.getenv("LLM_MODEL") or "gpt-4o-mini",
         messages=[{"role": "system", "content": SYSTEM_PROMPT}, *historico],
         response_format={"type": "json_object"},
         temperature=0.2,
